@@ -1,64 +1,113 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07111f">
-  <title>Neon Pong</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="game.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Random Joke Generator</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: #242424;
+      font-family: system-ui, sans-serif;
+      background: linear-gradient(135deg, #f8d477, #f5a6c8);
+    }
+
+    main {
+      width: min(100%, 520px);
+      padding: 36px;
+      text-align: center;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 16px 48px #5423442b;
+    }
+
+    h1 { margin-top: 0; }
+
+    #joke {
+      min-height: 90px;
+      margin: 28px 0;
+      font-size: 1.2rem;
+      line-height: 1.6;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: 0;
+      border-radius: 999px;
+      color: white;
+      background: #713b8f;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover { background: #572c70; }
+    button:focus-visible {
+      outline: 3px solid #713b8f;
+      outline-offset: 4px;
+    }
+    button:disabled { opacity: 0.65; cursor: wait; }
+
+    #status {
+      min-height: 1.5em;
+      color: #666;
+      font-size: 0.9rem;
+    }
+  </style>
 </head>
 <body>
-  <main class="app-shell">
-    <header class="topbar">
-      <span class="brand" aria-label="Neon Pong"><span class="brand-mark">◉</span> NEON<span>PONG</span></span>
-      <div class="mode-switch" role="group" aria-label="Game mode">
-        <button type="button" class="mode-button active" id="localMode" aria-pressed="true">LOCAL</button>
-        <button type="button" class="mode-button" id="onlineMode" aria-pressed="false">ONLINE</button>
-      </div>
-      <div class="connection-status" role="status" aria-live="polite"><span class="status-dot" id="statusDot"></span><span id="statusText">Ready to play</span></div>
-    </header>
-
-    <section class="intro">
-      <p class="eyebrow">A CLASSIC, REIMAGINED</p>
-      <h1>Own the <span>rally.</span></h1>
-      <p class="subtitle">First to 7 points takes the match. Keep your eye on the ball.</p>
-    </section>
-
-    <section class="scoreboard" aria-label="Scoreboard" aria-live="polite">
-      <div class="score-player"><span class="player-label"><i class="player-dot you"></i> YOU</span><strong id="playerScore">0</strong></div>
-      <div class="score-divider"><span>:</span><small id="matchStatus">FIRST TO 7</small></div>
-      <div class="score-player opponent"><span class="player-label"><i class="player-dot cpu"></i><span id="opponentName">CPU</span></span><strong id="opponentScore">0</strong></div>
-    </section>
-
-    <section class="game-frame" aria-label="Pong game">
-      <canvas id="gameCanvas" width="900" height="500" aria-label="Pong playing field" role="img">Pong game field. Move the left paddle with the mouse or arrow keys.</canvas>
-      <div class="game-overlay" id="gameOverlay">
-        <div class="overlay-card"><span class="overlay-icon">↗</span><h2 id="overlayTitle">Ready?</h2><p id="overlayMessage">Move your mouse or use ↑ and ↓ to play.</p><button type="button" class="primary-button" id="startButton">START GAME <span>→</span></button></div>
-      </div>
-    </section>
-
-    <section class="online-panel hidden" id="onlinePanel" aria-label="Online play setup">
-      <div class="online-heading"><div><p class="eyebrow">PLAY A FRIEND</p><h2>Go head-to-head online</h2></div><span class="peer-badge">PEER TO PEER</span></div>
-      <p class="online-copy">Create a room and exchange the connection codes with your friend. No account needed. Both players should keep this page open while playing.</p>
-      <div class="online-actions">
-        <button type="button" class="secondary-button" id="createRoom">1. CREATE ROOM</button>
-        <button type="button" class="secondary-button" id="joinRoom">2. JOIN ROOM</button>
-        <button type="button" class="secondary-button" id="connectAnswer">3. CONNECT</button>
-        <button type="button" class="text-button" id="copyCode">COPY CODE</button>
-      </div>
-      <label class="code-label" for="connectionCode">Connection code <span>Paste a friend's offer or answer here</span></label>
-      <textarea id="connectionCode" rows="4" spellcheck="false" placeholder="Your code will appear here, or paste your friend's code..."></textarea>
-      <p class="online-note" id="onlineNote" role="status" aria-live="polite">To host: create a room and send the code to your friend. To join: paste their code and choose Join Room. Send your answer back; the host pastes it and chooses Connect.</p>
-    </section>
-
-    <footer class="controls-row">
-      <div class="control-tip"><span class="keycap">↑</span><span class="keycap">↓</span><span>MOVE PADDLE</span></div>
-      <span class="tip-separator"></span>
-      <div class="control-tip"><span class="mouse-icon">⌖</span><span>MOUSE CONTROL</span></div>
-      <button type="button" class="restart-button" id="restartButton" aria-label="Restart game">↻ <span>RESTART</span></button>
-    </footer>
-    <p class="mobile-tip">Touch and drag on the game field to move your paddle.</p>
+  <main>
+    <h1>😂 Random Joke Generator</h1>
+    <p id="joke" aria-live="polite">Loading a joke…</p>
+    <p id="status" role="status"></p>
+    <button id="joke-button" type="button">Tell me another joke</button>
   </main>
+
+  <script>
+    const jokeElement = document.querySelector("#joke");
+    const statusElement = document.querySelector("#status");
+    const button = document.querySelector("#joke-button");
+
+    async function getJoke() {
+      button.disabled = true;
+      statusElement.textContent = "Finding a joke…";
+
+      try {
+        const response = await fetch(
+          "https://official-joke-api.appspot.com/random_joke",
+          { headers: { Accept: "application/json" } }
+        );
+
+        if (!response.ok) {
+          throw new Error(`Request failed (${response.status})`);
+        }
+
+        const joke = await response.json();
+
+        if (!joke.setup || !joke.punchline) {
+          throw new Error("The joke response was incomplete");
+        }
+
+        jokeElement.textContent = `${joke.setup} — ${joke.punchline}`;
+        statusElement.textContent = "";
+      } catch (error) {
+        jokeElement.textContent =
+          "Couldn't load a joke right now. Please try again.";
+        statusElement.textContent =
+          "Check your connection and API availability.";
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    button.addEventListener("click", getJoke);
+    getJoke();
+  </script>
 </body>
 </html>
