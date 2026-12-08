@@ -11,12 +11,12 @@
 <body>
   <main class="app-shell">
     <header class="topbar">
-      <a class="brand" href="#" aria-label="Neon Pong home"><span class="brand-mark">◉</span> NEON<span>PONG</span></a>
+      <span class="brand" aria-label="Neon Pong"><span class="brand-mark">◉</span> NEON<span>PONG</span></span>
       <div class="mode-switch" role="group" aria-label="Game mode">
-        <button class="mode-button active" id="localMode">LOCAL</button>
-        <button class="mode-button" id="onlineMode">ONLINE</button>
+        <button type="button" class="mode-button active" id="localMode" aria-pressed="true">LOCAL</button>
+        <button type="button" class="mode-button" id="onlineMode" aria-pressed="false">ONLINE</button>
       </div>
-      <div class="connection-status"><span class="status-dot" id="statusDot"></span><span id="statusText">Ready to play</span></div>
+      <div class="connection-status" role="status" aria-live="polite"><span class="status-dot" id="statusDot"></span><span id="statusText">Ready to play</span></div>
     </header>
 
     <section class="intro">
@@ -25,38 +25,38 @@
       <p class="subtitle">First to 7 points takes the match. Keep your eye on the ball.</p>
     </section>
 
-    <section class="scoreboard" aria-label="Scoreboard">
+    <section class="scoreboard" aria-label="Scoreboard" aria-live="polite">
       <div class="score-player"><span class="player-label"><i class="player-dot you"></i> YOU</span><strong id="playerScore">0</strong></div>
       <div class="score-divider"><span>:</span><small id="matchStatus">FIRST TO 7</small></div>
       <div class="score-player opponent"><span class="player-label"><i class="player-dot cpu"></i><span id="opponentName">CPU</span></span><strong id="opponentScore">0</strong></div>
     </section>
 
     <section class="game-frame" aria-label="Pong game">
-      <canvas id="gameCanvas" width="900" height="500" aria-label="Pong playing field"></canvas>
+      <canvas id="gameCanvas" width="900" height="500" aria-label="Pong playing field" role="img">Pong game field. Move the left paddle with the mouse or arrow keys.</canvas>
       <div class="game-overlay" id="gameOverlay">
-        <div class="overlay-card"><span class="overlay-icon">↗</span><h2 id="overlayTitle">Ready?</h2><p id="overlayMessage">Move your mouse or use ↑ and ↓ to play.</p><button class="primary-button" id="startButton">START GAME <span>→</span></button></div>
+        <div class="overlay-card"><span class="overlay-icon">↗</span><h2 id="overlayTitle">Ready?</h2><p id="overlayMessage">Move your mouse or use ↑ and ↓ to play.</p><button type="button" class="primary-button" id="startButton">START GAME <span>→</span></button></div>
       </div>
     </section>
 
-    <section class="online-panel hidden" id="onlinePanel">
+    <section class="online-panel hidden" id="onlinePanel" aria-label="Online play setup">
       <div class="online-heading"><div><p class="eyebrow">PLAY A FRIEND</p><h2>Go head-to-head online</h2></div><span class="peer-badge">PEER TO PEER</span></div>
       <p class="online-copy">Create a room and exchange the connection codes with your friend. No account needed. Both players should keep this page open while playing.</p>
       <div class="online-actions">
-        <button class="secondary-button" id="createRoom">1. CREATE ROOM</button>
-        <button class="secondary-button" id="joinRoom">2. JOIN ROOM</button>
-        <button class="secondary-button" id="connectAnswer">3. CONNECT</button>
-        <button class="text-button" id="copyCode">COPY CODE</button>
+        <button type="button" class="secondary-button" id="createRoom">1. CREATE ROOM</button>
+        <button type="button" class="secondary-button" id="joinRoom">2. JOIN ROOM</button>
+        <button type="button" class="secondary-button" id="connectAnswer">3. CONNECT</button>
+        <button type="button" class="text-button" id="copyCode">COPY CODE</button>
       </div>
       <label class="code-label" for="connectionCode">Connection code <span>Paste a friend's offer or answer here</span></label>
       <textarea id="connectionCode" rows="4" spellcheck="false" placeholder="Your code will appear here, or paste your friend's code..."></textarea>
-      <p class="online-note" id="onlineNote">To host: create a room and send the code to your friend. To join: paste their code and choose Join Room. Send your answer back; the host pastes it and chooses Connect.</p>
+      <p class="online-note" id="onlineNote" role="status" aria-live="polite">To host: create a room and send the code to your friend. To join: paste their code and choose Join Room. Send your answer back; the host pastes it and chooses Connect.</p>
     </section>
 
     <footer class="controls-row">
       <div class="control-tip"><span class="keycap">↑</span><span class="keycap">↓</span><span>MOVE PADDLE</span></div>
       <span class="tip-separator"></span>
       <div class="control-tip"><span class="mouse-icon">⌖</span><span>MOUSE CONTROL</span></div>
-      <button class="restart-button" id="restartButton" aria-label="Restart game">↻ <span>RESTART</span></button>
+      <button type="button" class="restart-button" id="restartButton" aria-label="Restart game">↻ <span>RESTART</span></button>
     </footer>
     <p class="mobile-tip">Touch and drag on the game field to move your paddle.</p>
   </main>
